@@ -30,8 +30,16 @@ Board descriptions are taken from folder `/boards` in your project root director
 
 Otherwise create your own board description in `/boards`. You can start off by copying `kiboard.h` or any other. But see [[kiboard.h]] for the required settings.  
 
+## kilipili options
 
+kilipili defines some options in it's cmake files. Your IDE should allow you to change them without modifying the CMakeLists.txt files.
 
+TEMPMEM_POOL_SIZE_CORE0
+TEMPMEM_POOL_SIZE_CORE1
+USB_KEY_DELAY1
+USB_KEY_DELAY
+VIDEO_MAX_SYSCLOCK_MHz
+VIDEO_SUPPORT_400x300_A1W8_RGB
 
 
 
