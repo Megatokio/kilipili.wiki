@@ -33,3 +33,60 @@ Otherwise create your own board description in `/boards`. You can start off by c
 ## kilipili options
 
 For the options which can be set in the cmake files see [[kilipili options]].
+
+## Minimal program
+
+```cpp
+main()
+{
+// VGA Video 800 x 600 pixel
+// with 8x12 pixel true color attributes (character size used in PicoTerm)
+
+#include "kilipili/Graphics/PicoTerm.h"
+#include "kilipili/Graphics/Pixmap_wAttr.h"
+#include "kilipili/Video/FrameBuffer.h"
+#include "kilipili/Video/VideoController.h"
+#include "kilipili/utilities/sm_utilities.h"
+#include "pico/stdio.h"
+#include <tusb.h>
+
+int main()
+{
+    using namespace kio::Video;
+    using namespace kio::USB;
+
+    stdio_init_all();
+    tuh_init(BOARD_TUH_RHPORT);
+
+    auto* pixmap          = new Pixmap<colormode_a1w8_rgb>(800, 600, attrheight_12px);
+    auto* framebuffer     = new FrameBuffer<colormode_a1w8_rgb>(*pixmap, nullptr);
+    auto& videocontroller = VideoController::getRef();
+    videocontroller.addPlane(framebuffer);
+    videocontroller.startVideo(vga_mode_800x600_60);
+
+    PicoTerm* picoterm = new PicoTerm(*pixmap);
+    picoterm->cls();
+    picoterm->printf("%s\n", picoterm->identify());
+
+    constexpr char msg[] =
+        "Z0123456789abcdefghijklmnopqrstuvwxyz!@$%&/()=?`'+#-.,;:_'*<>|{["
+        "]}ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz";
+    while (picoterm->row < picoterm->screen_height - 1)
+    {
+        picoterm->fgcolor++;
+        picoterm->bgcolor--;
+        picoterm->printf("%s\n", strchr(msg, 0) - picoterm->screen_width);
+    }
+    picoterm->fgcolor = black;
+    picoterm->bgcolor = white;
+
+    // run state machine loop:
+    for (;;) 
+    {
+        sm_blink_onboard_led();
+        tuh_task();
+        int c = USB::getChar();
+        if ( c > 0 ) picoterm->printf("%c", c);
+    } 
+}
+```
