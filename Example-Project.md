@@ -85,7 +85,7 @@ int main()
     {
         sm_blink_onboard_led();
         tuh_task();
-        int c = USB::getChar();
+        int c = USB::getChar(); // from attached USB keyboard
         if ( c > 0 ) picoterm->printf("%c", c);
     } 
 }
