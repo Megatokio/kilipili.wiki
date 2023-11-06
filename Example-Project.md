@@ -1,6 +1,8 @@
 # Example Project 
 
-*note: i want to include a `example.zip` in the project.*
+**Files**
+- *note: i want to include a `example.zip` in the project.*
+- [[kiboard.h]]
 
 I assume that you use cmake for building, as the pico-sdk makes that a requirement. I don't like cmake.
 
@@ -24,12 +26,10 @@ add_subdirectory(kilipili)
 
 ## Board description file in `/boards`
 
-Board descriptions are taken from folder `/boards` in your project root directory as you can see from the cmake file because i don't want to add custom files to the default place in the pico-sdk.
+Board descriptions are taken from folder `/boards` in your project root directory as you can see from the cmake file because i don't want to add custom files to the default place in the pico-sdk. If you have a board with a description in the SDK then it is not neccessary to copy it over to this folder, but it may be needed if you want to make additions to it.
 
+Otherwise create your own board description in `/boards`. You can start off by copying `kiboard.h` or any other. But see [[kiboard.h]] for the required settings.  
 
-
-If you have a board with a description in the SDK then it _may_ be neccessary to copy it over to this folder. Otherwise create your own board description in `/boards`. You can start off by copying kiboard.h or any other. But see kiboard.h for the required settings.  
-Hint: Add this file to your git's local ignore list in _$YOURPROJECT/.git/modules/kilipili/info/exclude_, not in the standard .ignore file which is part of the project. Your git client may make it easy for you.
 
 
 
