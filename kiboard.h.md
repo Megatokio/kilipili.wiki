@@ -1,4 +1,3 @@
-```C
 // Copyright (c) 2023 - 2023 kio@little-bat.de
 // BSD-2-Clause license
 // https://opensource.org/licenses/BSD-2-Clause
@@ -24,7 +23,6 @@
 #define VIDEO_COLOR_PIN_COUNT 12
 #define VIDEO_SYNC_PIN_BASE   14
 
-#define VIDEO_ALPHA_PIN    14u
 #define VIDEO_PIXEL_RSHIFT 0u
 #define VIDEO_PIXEL_GSHIFT 4u
 #define VIDEO_PIXEL_BSHIFT 8u
@@ -55,5 +53,5 @@
 // pull in Pico defaults
 #include "boards/pico.h"
 
+
 #endif
-```
