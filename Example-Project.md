@@ -26,7 +26,7 @@ add_subdirectory(kilipili)
 
 ## Board description file in `/boards`
 
-Board descriptions are taken from folder `/boards` in your project root directory as you can see from the cmake file so you don't need to add custom files to the default place in the pico-sdk to keep it clean. If you have a board with a description in the SDK then it is not neccessary to copy it over to this folder, but it may be needed if you want to make additions to it.
+Board descriptions are taken from folder `/boards` as you can see from the cmake file so you don't need to add custom files to the default place in the pico-sdk to keep it clean. If you have a board with a description in the SDK then it is not neccessary to copy it over to this folder, but it may be needed if you want to make additions to it. 
 
 Otherwise create your own board description in `/boards`. You can start off by copying `kiboard.h` or any other. But see [[kiboard.h]] for the required settings.  
 
