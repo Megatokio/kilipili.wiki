@@ -7,15 +7,15 @@ It started off with a VGA video library, as i tried to understand what Scanvideo
 - [[Example Project]]
 - [[Your first own VGA Board]]
 - Howto VGA Video
+- Howto USB Mouse, Mouse Pointer
+- Howto Sprites
+- Howto Tiled Backgrounds
 - Howto USB Keyboard 
 - Howto SDCard
 - Howto contribute
 
 more to come.
 
-- USB Mouse, Mouse Pointer
-- Sprites
-- Tiled Backgrounds
 - Audio
 - I²C Intput Devices
 
