@@ -108,4 +108,58 @@ Then you run cmake with `-DPICO_BOARD=your_board_name` or you set this cmake var
 
 **The `kiboard` board description file**
 
+A short walk-through through the board description file for the kiboard example board. The file itself can be found in `kilipili/boards/kiboard.h`.
 
+```cpp 
+// Serial
+// this is conencted to GPIO 20/21 which is the UART block #1. (see Pico board image above)
+#define PICO_DEFAULT_UART 1
+#define PICO_DEFAULT_UART_TX_PIN 20
+#define PICO_DEFAULT_UART_RX_PIN 21
+
+// Video
+// define the lowest GPIO used for color bits
+// define the total number of color bits incl. possible gaps (used to determine the PIO program)
+// define the GPIO for hsync (vsync is at hsync+1)
+#define VIDEO_COLOR_PIN_BASE  2
+#define VIDEO_COLOR_PIN_COUNT 12
+#define VIDEO_SYNC_PIN_BASE   14
+
+// define the offset from VIDEO_COLOR_PIN_BASE for each color 
+// and the number of bits for each color.
+// they must not exceed VIDEO_COLOR_PIN_COUNT.
+// the low bits must be the lower GPIO pins.
+#define VIDEO_PIXEL_RSHIFT 0
+#define VIDEO_PIXEL_GSHIFT 4
+#define VIDEO_PIXEL_BSHIFT 8
+#define VIDEO_PIXEL_RCOUNT 4
+#define VIDEO_PIXEL_GCOUNT 4
+#define VIDEO_PIXEL_BCOUNT 4
+
+// Audio
+// there may be an additional define needed for I²S audio. tbd.
+#define PICO_AUDIO_LEFT_CHANNEL  28
+#define PICO_AUDIO_RIGHT_CHANNEL 26
+
+// SDCard
+// define the GPIO pins used for the SD card. GPIO 16 to 19 are for the SPI block #0. See Pico board above.
+// RX, TX and CLK must use the same SPI block, CSn may be any pin, but best use the defaulrt pin.
+#define PICO_DEFAULT_SPI 0
+#define PICO_DEFAULT_SPI_RX_PIN  16
+#define PICO_DEFAULT_SPI_CSN_PIN 17
+#define PICO_DEFAULT_SPI_SCK_PIN 18
+#define PICO_DEFAULT_SPI_TX_PIN  19
+
+// I2C
+// I want to tinker with Wii devices so i use 2 I²C ports:
+#define PICO_DEFAULT_I2C 1
+#define PICO_DEFAULT_I2C_SDA_PIN 22
+#define PICO_DEFAULT_I2C_SCL_PIN 27
+
+#define PICO_SECOND_I2C 0
+#define PICO_SECOND_I2C_SDA_PIN 0
+#define PICO_SECOND_I2C_SCL_PIN 1
+
+// finally pull in Pico defaults for whatever we have not defined:
+#include "boards/pico.h"
+```
