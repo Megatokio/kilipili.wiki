@@ -3,6 +3,9 @@ Here i want to provide a step-by-step introduction to your first own VGA board.
 * How many colors
 * Assign GPIOs to VGA and other peripherals
 * Calculate resistor values for VGA
+* Construction tips
+* Example board - the KiBoard
+* The 'board'  description file
 
 ### Buy a finished board
 The Raspberry foundation has published a board design which has been manufactured and is sold by some dealers, most notably by Pimoroni. This board offers RGB555 video and 2 methods of audio for experimenting, but the SD card is attached in 4 bit parallel mode which i don't plan to implement for lib kilipili (maybe you want?) and it shares pins with the serial port. Overall they wanted just to much for the available pins. But if you don't want to build any own hardware this is the obvious place to start.
@@ -29,7 +32,80 @@ For VGA you need the color pins plus 2 additional pins for Hsync and Vsync (and 
 
 ### Calculate resistor values for VGA
 
-TODO 
+VGA color inputs have a resistor of 75Ω to ground and require a maximum (white) level 0f 0.7V. The GPIO outputs of the Pico switch between 0V and 3.3V, so we need (3.3V-0.7V)*75Ω/0.7 ~ 279Ω. This is the value for one resistor, so for RGB111 you can directly use a 279Ω resistor.
 
+Multiple pins mixing into the same signal are more complicated. First they must be a binary ladder, 1:2:4:8 so that lower bits always contribute only half of the current as the higher bit. Then they all combined must result in 279Ω. This gives the following values:
+
+* one bit: 279Ω
+* two bits: 836Ω + 418Ω
+* three bits: 1950Ω + 975Ω + 488Ω
+* four bits: 4178Ω + 2089Ω + 1044Ω + 522Ω
+* five bits: 8636Ω + 4318Ω + 2159Ω + 1079Ω + 540Ω
+
+Of course these precise values are not available. So we go to the nearest values:
+
+* one bit...: 270Ω
+* two bits..: 820Ω/2 + 820Ω 
+* three bits: 1kΩ/2 + 1kΩ + 1kΩ*2
+* four bits : 1kΩ/2 + 1kΩ + 1kΩ*2 + 3k9Ω   
+* five bits : 1k1Ω/2 + 1k1Ω + 1k1Ω*2 + 4k3Ω + 9k1Ω   
+
+While the error from the total value results in a picture slightly too bright or to dark where 5% off is totally acceptable, the relative value should be close to 1:2:4:8.. This is most easily accomplished by starting with a 'base value' and putting two of the same value in series to get twice and two in parallel to get half of that value. If all these resistors com from the same lot then additional chances are that their values are even more similar than just two random resistors.
+
+**How precise should the resistors be?**
+
+The error for the lowest bit (the highest resistor) should not exceed 10%. 20% is the maximum acceptable error or you can clearly see it later in the image. Each next step must have at most half of that error. So for example RGB444 we need resistor values with 10, 5, 2.5 and 1.25% precision. If we use the trick with soldering two in parallel and another two in series we can easily get away with 2% values for the highest 3 bits. For the lowest bit, which should be 4kΩ in this case, we use the available 3k9Ω from the E24 series with 5% precision, but 10% will also be ok. For best result measure the resistors with a multimeter and pick the best.
+
+I also suggest to put a small series resistor in the hsync and vsync lines, e.g. 33Ω.
+
+### Construction tips
+
+If you have not yet soldered a header to your Pico board then you can leave out the pins for the color pins and solder resistors into these pins directly.
+
+The easiest way to get a VGA connector for your board is to pick a random VGA connection cable and cut it in half! Then you have even two of them, one for your board and one for your friends. **:-)**
+
+Connect Vbus and Vsys (pin 40 and pin 39) if you want to use the USB in host mode to attach a keyboard or game controller.
+
+Solder a 100µF capacitor accross the power supply of the SD card connector. The Pico's voltage regulator isn't that good.
+
+### Example board - the KiBoard
+
+As an example here is my personal board. 
+It has RGB444 VGA output, using 14 pins of the available 26 GPIO pins in total. I recomment to use the left side of the board for VGA. 
+Then there is a serial-to-USB adapter connected, which can also power the board if the USB is disconnected from my desktop computer to attach a keyboard in host mode.  
+A SD card adapter is connected to GPIO 16 to 19. The SD card is accessed in SPI serial mode. I recommend this position for the SD card.
+Two pins are used for audio output which happen to be (for some purpose) two of the ADC pins. My plan is to use delta-sigma output.
+And i want to experiment a little with Wii controls and therefore there are two I²C ports.
+
+```
+    SDA I²C --- 0          Vbus --+
+    SCL I²C --- 1          Vsys --+
+              GND          GND
+R0 VGA --4kΩ -- 2          x
+R1 VGA --2kΩ -- 3          3V3 out
+R2 VGA --1kΩ -- 4          x
+R3 VGA --500 -- 5          28 --> Audio
+              GND          GND
+G0 VGA --4kΩ -- 6          27 --- I²C SCL
+G1 VGA --2kΩ -- 7          26 --> Audio
+G2 VGA --1kΩ -- 8          reset
+G3 VGA --500 -- 9          22 --- I²C SDA
+              GND          GND
+B0 VGA --4kΩ-- 10          21 <-- serial port
+B1 VGA --2kΩ-- 11          20 --> serial port
+B2 VGA --1kΩ-- 12          19 --- SDCard SPI0
+B3 VGA --500-- 13          18 --- SDCard SPI0
+              GND          GND
+  hsync VGA -- 14          17 --- SDCard SPI0
+  vsync VGA -- 15          16 --- SDCard SPI0
+```
+
+### The 'board'  description file
+
+Each project must define a board description file with some board-specific definitions. The default which is used by the SDK is just for the naked Pico board with some assumptions where some peripherals may be located by default. If you have already tampered with the Pimoroni board you know that you can also set 'vgaboard' to provide a board description for your board. These descriptions are located in `.../pico-sdk/src/boards/include/boards/`. (why not even deeper?) You can put your board description file here too but this separates the board description from your project. `kilipili` provides a folder for additional board descriptions in `kilipili/boards`. This folder is added in the CMakeLists.txt. Here you can put your board description. 
+
+Then you run cmake with `-DPICO_BOARD=your_board_name` or you set this cmake variable in your IDE ... you should know how and where.
+
+**The `kiboard` board description file**
 
 
