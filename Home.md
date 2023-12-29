@@ -5,6 +5,7 @@ It started off with a VGA video library, as i tried to understand what Scanvideo
 
 - [[Example Board]]
 - [[Example Project]]
+- [[Your first own VGA Board]]
 - Howto VGA Video
 - Howto USB Keyboard 
 - Howto SDCard
