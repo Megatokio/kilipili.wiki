@@ -45,10 +45,10 @@ Multiple pins mixing into the same signal are more complicated. First they must 
 Of course these precise values are not available. So we go to the nearest values:
 
 * one bit...: 270Ω
-* two bits..: 820Ω/2 + 820Ω 
-* three bits: 1kΩ/2 + 1kΩ + 1kΩ*2
-* four bits : 1kΩ/2 + 1kΩ + 1kΩ*2 + 3k9Ω   
-* five bits : 1k1Ω/2 + 1k1Ω + 1k1Ω*2 + 4k3Ω + 9k1Ω   
+* two bits..: 820Ω + 820Ω/2 
+* three bits: 1kΩ*2 + 1kΩ + 1kΩ/2
+* four bits : 3k9Ω + 1kΩ*2 + 1kΩ + 1kΩ/2   
+* five bits : 9k1Ω + 4k3Ω + 1k1Ω*2 + 1k1Ω + 1k1Ω/2   
 
 While the error from the total value results in a picture slightly too bright or to dark where 5% off is totally acceptable, the relative value should be close to 1:2:4:8.. This is most easily accomplished by starting with a 'base value' and putting two of the same value in series to get twice and two in parallel to get half of that value. If all these resistors com from the same lot then additional chances are that their values are even more similar than just two random resistors.
 
@@ -71,7 +71,7 @@ Solder a 100µF capacitor accross the power supply of the SD card connector. The
 ### Example board - the KiBoard
 
 As an example here is my personal board. 
-It has RGB444 VGA output, using 14 pins of the available 26 GPIO pins in total. I recomment to use the left side of the board for VGA. 
+It has RGB444 VGA output, using 14 pins of the available 26 GPIO pins in total. I recommend to use the left side of the board for VGA. 
 Then there is a serial-to-USB adapter connected, which can also power the board if the USB is disconnected from my desktop computer to attach a keyboard in host mode.  
 A SD card adapter is connected to GPIO 16 to 19. The SD card is accessed in SPI serial mode. I recommend this position for the SD card.
 Two pins are used for audio output which happen to be (for some purpose) two of the ADC pins. My plan is to use delta-sigma output.
