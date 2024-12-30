@@ -21,11 +21,25 @@ cmake -DPICO_BOARD=my_board ..
 make
 ```
 
-Now prepare the files. RsrcFileWriter normally takes one argument with a text file telling it what to do:
+Now prepare the files. Your directory may look like this:
 ```
-infiles_rootdir   #1
-outfiles_rootdir  #2
-rsrc              #3
+myrsrcfs/
+    +-- infiles/
+            +-- info.txt
+            +-- large test image 594x396.png
+            +-- images/
+                    +-- Foo.gif
+                    +-- Bar.gif
+                    +-- Alpha.png
+                    +-- Bravo.png
+    +-- outfiles/
+            +-- images/
+```
+The RsrcFileWriter normally takes one argument with a text file telling it what to do:
+```
+infiles   #1
+outfiles  #2
+rsrc      #3
 
 *.txt          copy                 #4
 images/*.gif   img   hwcolor W12 L8 #5
