@@ -69,7 +69,7 @@ Heatshrink options:
 - W12: define look-back window size. The value gives the size of this window as log(2). 12 <=> 4k. An entry is 2 bytes, so W12 requires 8kBytes of memory during decompression. Possible range for the window width: 6 ... 14.
 - L8: define look-ahead window size. Again, this is log(2). Possible range: 4 .. 10. 
 
-### Img options
+#### Img options
 The ImageFileWriter can read *.gif*, *.bmp*, *.png*, *.jpg* and may be others with the help of the **stb** library.
 An *.img* file can contain true color, indexed color or grey image data optionally with an alpha channel. 
 Indexed color images are mostly the result of .gif files, true color images are created by .png and .jpg files.
@@ -77,7 +77,7 @@ Currently the *.img* file encoder supports the following options:
 - hwcolor: convert the image into the hardware Color model for your board. This makes the file usable only on your board (and other board with the same Color model) but reduces size and increases loading speed. Else the original RGB888 or GREY8 values are stored. 
 - noalpha: Ignore the alpha channel from the source image. Currently not supported by the ImageDecoder anyway.
 
-### Ham options
+#### Ham options
 The RgbImageCompressor can read *.gif*, *.bmp*, *.png*, *.jpg* and may be others with the help of the **stb** library.
 A *.ham* image contains a true color image compressed to 1 byte per pixel. As such it is only usefule for true color images (as opposed to indexed color and grey scale) and hardware with a Color size larger than 1 byte (that is: 2 bytes), else you can use a *.img* file.
 Ham images are loaded into a 8 bit indexed color BitMap and displayed using a HoldAndModifyVideoPlane.
