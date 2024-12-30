@@ -34,6 +34,7 @@ myrsrcfs/
                     +-- Bravo.png
     +-- outfiles/
             +-- images/
+    make_rsrc.txt
 ```
 The RsrcFileWriter normally takes one argument with a text file telling it what to do:
 ```
