@@ -12,7 +12,7 @@ The files can be stored compressed or uncompressed into the resource file system
 
 The resource file system is created using the desktop tool RsrcFileWriter.
 This can be compiled using kilipili/desktop_tools/CMakeLists.txt. This list creates RsrcFileWriter and UnitTest.
-If you want to convert images for optimized display then you must rum cmake with the appropriate -D define for your board:
+If you want to convert images for optimized display then you must run cmake with the appropriate -D define for your board:
 ```
 cd kilipili/desktop_tools
 mkdir build
