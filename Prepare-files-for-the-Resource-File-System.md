@@ -1,6 +1,6 @@
 Lib kilipili provides a resource file system.
 In the program it can be accessed by:
-```
+```cpp
 using kio::Devices;
 DirectoryPtr dir = FileSystem::openDir("rsrc:");
 // or:
