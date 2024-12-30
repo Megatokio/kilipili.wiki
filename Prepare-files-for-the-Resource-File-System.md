@@ -89,7 +89,7 @@ Currently the *.ham* file encoder supports the following options:
 - diff_image: also write a .png with the exagerated differences between ref_image and output image.
 - ref_image: also write a .png with the reference image, which is the image after color depth reduction.
 - stats: also write a text file with statistics.
-The last 3 options may currently be disfunct.
+The last 3 options only work if you don't convert the files into resources, that is, if there is no option `rsrc` in the batch file.
 
 
 
