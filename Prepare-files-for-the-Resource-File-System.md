@@ -60,7 +60,40 @@ The HoldAndModifyVideoPlane can display PixMaps which are smaller than the video
 *ham* files are useful only for display of RGB images on hardware with `sizeof(Color) == 2`!
 - #7: create a *.ham* file without compressing it. This not only loads faster but also does not require a decompressor for loading which leaves more memory available while loading the file.
 
+### Options
+There are currently some options for the generated files:
 
+#### Compression options
+The files are compressed using `heatshrink`. If no compression option is given, then the file is not compressed. 
+Heatshrink options:
+- W12: define look-back window size. The value gives the size of this window as log(2). 12 <=> 4k. An entry is 2 bytes, so W12 requires 8kBytes of memory during decompression. Possible range for the window width: 6 ... 14.
+- L8: define look-ahead window size. Again, this is log(2). Possible range: 4 .. 10. 
+
+### Img options
+The ImageFileWriter can read *.gif*, *.bmp*, *.png*, *.jpg* and may be others with the help of the **stb** library.
+An *.img* file can contain true color, indexed color or grey image data optionally with an alpha channel. 
+Indexed color images are mostly the result of .gif files, true color images are created by .png and .jpg files.
+Currently the *.img* file encoder supports the following options:
+- hwcolor: convert the image into the hardware Color model for your board. This makes the file usable only on your board (and other board with the same Color model) but reduces size and increases loading speed. Else the original RGB888 or GREY8 values are stored. 
+- noalpha: Ignore the alpha channel from the source image. Currently not supported by the ImageDecoder anyway.
+
+### Ham options
+The RgbImageCompressor can read *.gif*, *.bmp*, *.png*, *.jpg* and may be others with the help of the **stb** library.
+A *.ham* image contains a true color image compressed to 1 byte per pixel. As such it is only usefule for true color images (as opposed to indexed color and grey scale) and hardware with a Color size larger than 1 byte (that is: 2 bytes), else you can use a *.img* file.
+Ham images are loaded into a 8 bit indexed color BitMap and displayed using a HoldAndModifyVideoPlane.
+Currently the *.ham* file encoder supports the following options:
+- pattern: In a first step the source image is downsampled to the hardware Color depth. To improve color resolution 2 additional low bits per color component are simulated using dithering. *pattern* applies a regular diffusion pattern.
+- none: No dithering is applied to the image. Mostly for comparison. 
+- diffusion: This spreads the error from one pixel to the next.
+- diff_image: also write a .png with the exagerated differences between ref_image and output image.
+- ref_image: also write a .png with the reference image, which is the image after color depth reduction.
+- stats: also write a text file with statistics.
+The last 3 options may currently be disfunct.
+
+
+
+
+ 
 
 
 
