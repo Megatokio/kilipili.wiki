@@ -70,5 +70,5 @@ Finally the final bitstream is decoded and compared against the original data. S
 The .ym and the .ymm file contains a 'loop position'.
 In order to reach this position the bitstream must be rewound to the start
 and the frames of the intro must be skipped until the loop frame is reached. 
-Of course this is handled by the YMMusicPlayer.
+This is of course handled by the YMMusicPlayer.
 
