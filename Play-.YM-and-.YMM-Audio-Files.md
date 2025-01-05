@@ -23,7 +23,7 @@ and the window size, e.g.:
 ```
 *.ym   ymm   W12
 ```
-Ths converts all files which match the pattern *.ym* into the *ymm* format using a buffer size of *2^12* = 4096 codes = 8192 bytes. 
+This converts all files which match the pattern *.ym* into the *ymm* format using a buffer size of *2^12* = 4096 codes = 8192 bytes. 
 See also the Wiki page for the RsrcFileWriter.
 
 #### class YMMusicPlayer
