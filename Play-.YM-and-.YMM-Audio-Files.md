@@ -37,16 +37,16 @@ The YMMusicPlayer object is currently 600 bytes in size which adds to the buffer
 #### *ymm* File Format
 ```
 char[4]  magic       "ymm!"
-char     variant     **2**
+char     variant     2
 char     winbits     8 .. 14
-char     frame_rate  50
-char     frame_size  **16** = registers per audio frame
+char     frame_rate  50 .. 60
+char     frame_size  16 = registers per audio frame
 uint32   num_frames  little endian!
 uint32   loop_frame  if file is played in a loop
-uint32   ay_clock    2000000 if it is a Atari ST file
+uint32   ay_clock    2000000 for the Atari ST
 char[]   title,0
 char[]   author,0
-char[]   comment[]
+char[]   comment,0
 uint32   rbusz       buffer_assignment: 2 bits per register
 char[]   bitstream
 ```
