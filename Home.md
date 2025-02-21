@@ -8,6 +8,7 @@ It started off with a VGA video library, as i tried to understand what Scanvideo
 - [[Your first own VGA Board]]
 - [[Prepare files for the Resource File System]]
 - [[Play .YM and .YMM Audio Files]]
+- [[malloc() replacement in lib kilipili]]
 - Howto VGA Video
 - Howto USB Mouse, Mouse Pointer
 - Howto Sprites
