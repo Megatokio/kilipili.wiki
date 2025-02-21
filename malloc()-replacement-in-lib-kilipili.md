@@ -10,7 +10,7 @@ The final proof was that my malloc() replacement does not exhibit the same probl
 
 In addition the malloc() replacement provides additional tools to help with debugging and a better integration with lib kilipili.
 
-### Command line / cmake options
+## Command line / cmake options
 
 #### PICO_CXX_DISABLE_ALLOCATION_OVERRIDES=0|1
 
