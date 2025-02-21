@@ -50,7 +50,7 @@ images/*.png   ham   W12 L8         #6
 - #1: specify input directory, if relative then you must cd to the base directory before calling RsrcFileWriter.
 - #2: specify output directory. 
 - #3: specify that resource files should be created. this also creates the file `rsrc.cpp` in the output folder which is the file which must be linked to your project. (added to your project's cmake file.)  
-      If this line is omitted, then the copied&converted files are not hex-encoded for compiled into your program.  
+      If this line is omitted, then the copied&converted files are not hex-encoded for compiled into your program.
       This is suitable for **converting files for an SDcard**. 
 - #4: a filename match pattern and the instruction what to do: *copy* as-is. If multiple patterns match then the first one is used.
 - #5: create an *.img* file: These can be decoded by class Graphics/img/ImageDecoder. Some additional options are set: 
