@@ -2,11 +2,11 @@ Lib kilipili provides a resource file system.
 In the program it can be accessed by:
 ```cpp
 using kio::Devices;
-DirectoryPtr dir = FileSystem::openDir("rsrc:");
-// or:
-FileSystem::setWorkDir("rsrc:");
-DirectoryPtr dir = FileSystem::openDir(".");
-FilePtr file = FileSystem::openFile("myfile.txt");
+DirectoryPtr dir = openDir("rsrc:");
+// or:  
+setWorkDir("rsrc:");
+DirectoryPtr dir = openDir(".");
+FilePtr file = openFile("myfile.txt");
 ```
 The files can be stored compressed or uncompressed into the resource file system. Compressed files are transparently decompressed. Uncompressed files load faster and don't allocate space for the decompressor.
 
