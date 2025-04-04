@@ -1,4 +1,4 @@
-## kilipili options
+
 
 kilipili defines some options in it's cmake files. Your IDE should allow you to change them without modifying the CMakeLists.txt files. 
 
