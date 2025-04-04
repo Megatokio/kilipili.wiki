@@ -47,13 +47,6 @@ As malloc.cpp is not included directly by lib kilipili but must be included by y
 You can set this flag by including the following lines in your `CMakeLists.txt` file:
 
 ```
-option(MALLOC_EXTENDED_LOGGING "log all malloc() and free() and dump heap if malloc() returns NULL" OFF)
-add_compile_definitions( 
-    ON=1 OFF=0
-    MALLOC_EXTENDED_LOGGING=${MALLOC_EXTENDED_LOGGING} )
-```
-or simply:
-```
 add_compile_definitions(MALLOC_EXTENDED_LOGGING=1)
 ```
 
@@ -67,28 +60,16 @@ As malloc.cpp is not included directly by lib kilipili but must be included by y
 You can set this flag by including the following lines in your `CMakeLists.txt` file:
 
 ```
-option(MALLOC_EXTENDED_VALIDATION "check linking in malloc()" ON)
-add_compile_definitions( 
-    ON=1 OFF=0
-    MALLOC_EXTENDED_VALIDATION=${MALLOC_EXTENDED_VALIDATION} )
-```
-or simply:
-```
 add_compile_definitions(MALLOC_EXTENDED_VALIDATION=1)
 ```
 
 
 **FF_FS_TINY** OFF
 
-This is no cmake variable but a #define evaluated by the FatFS module. This sets whether the FatFS shall use the normal or the tiny implementation. *tiny* reduces the size of `FatFiles` but increases the number of sector reads and writes by the block device. Use this only if you run out of memory.
+This flag is evaluated by the FatFS module. This sets whether the FatFS shall use the normal or the tiny implementation. *tiny* reduces the size of `FatFiles` but increases the number of sector reads and writes by the block device. Use this only if you run out of memory.
 
-´´´
-option(OPTION_FF_FS_TINY "minimize ram usage in FatFS" OFF)
-add_compile_definitions( 
-    ON=1 OFF=0
-    FF_FS_TINY=${OPTION_FF_FS_TINY} )
-´´´
-or simply
+This flag is not set by any kilipili cmake file but you can set this flag by including the following lines in your `CMakeLists.txt` file before `add_subdirectory(kilipili)`:
+
 ´´´
 add_compile_definitions(FF_FS_TINY=1)
 ´´´
@@ -156,7 +137,7 @@ The possible modes are:
    1:  2 bit per pixel
    2:  4 bit per pixel
    3:  8 bit per pixel
-   5:  2 bit / 2 pixel for A1W8 color attributes mode
+   5:  2 bit per 2 pixels for A1W8 color attributes mode
 ```
 
 **VIDEO_MAX_SCANLINE_BUFFERS** 16
@@ -186,12 +167,6 @@ lib kilipili contains a cstring library which requires a tempmem pool for storin
 
 This setting is not set by any kilipili CMakeLists.txt file but you may set it in your main cmake file before `add_subdirectory(kilipili)` like this:
 
-```
-set(TEMPMEM_SIZE0  1000 CACHE STRING "tempmem core0 buffer size")
-set_property(CACHE TEMPMEM_SIZE0  PROPERTY STRINGS 1000 2000 4000)
-add_compile_definitions(TEMPMEM_SIZE0=${TEMPMEM_SIZE0})
-```
-or simply:
 ```
 add_compile_definitions(TEMPMEM_SIZE0=2000)
 ```
