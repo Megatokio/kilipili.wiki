@@ -177,7 +177,7 @@ lib kilipili contains a cstring library which requires a tempmem pool for storin
 This setting is not set by any kilipili CMakeLists.txt file but you may set it in your main cmake file before `add_subdirectory(kilipili)` like this:
 
 ```
-set(TEMPMEM_SIZE0  1000 CACHE STRING "Default tempmem size")
+set(TEMPMEM_SIZE0  1000 CACHE STRING "tempmem core0 buffer size")
 set_property(CACHE TEMPMEM_SIZE0  PROPERTY STRINGS 1000 2000 4000)
 add_compile_definitions(TEMPMEM_SIZE0=${TEMPMEM_SIZE0})
 ```
