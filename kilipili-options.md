@@ -80,7 +80,7 @@ add_compile_definitions(FF_FS_TINY=1)
 
 **OPTION_MEMORY_ID** ON
 
-This controls whether some kilipili classes include a human readable name of up to 7 characters. This is a great help when looking at the memory dumps to figure out what wnt wrong or what is allocated in the middle of the heap preventing a successful malloc() of some size.
+This controls whether some kilipili classes include a human readable name of up to 7 characters. This is a great help when looking at the memory dumps to figure out what went wrong or what is allocated in the middle of the heap preventing a successful malloc() of some size.
 
 Set this to OFF if you don't need it and run really out of memory.
  
