@@ -118,7 +118,7 @@ This enables the USB host mode to attach a keyboard and mouse.
 **USB_KEY_DELAY1**  
 **USB_KEY_DELAY**  
 
-The `USB::getChar()` and `USB::getKeyEvent()` functions auto-repeats keys. These are the settings in ms for you to adjust.
+The `USB::getChar()` and `USB::getKeyEvent()` functions auto-repeat keys. These are the settings in ms for you to adjust.
 
 
 **VIDEO_INTERP0_MODE** 5  
@@ -126,7 +126,7 @@ The `USB::getChar()` and `USB::getKeyEvent()` functions auto-repeats keys. These
 
 The video output uses the interpolators of core1 in many display modes. Since the VideoController supports multiple overlapping buffers it is not possible to setup the interpolators once as required, but they must be setup per frame or even per scanline. These settings control optimization of the interpolator setups.
 
-The default setting is to use interp0 for attribute mode with 1 bit per pixel and 8 pixel wide color attributes (A1W8) which is must frequently used in text modes and interp1 for all others. Therefore interp0 is only setup once per frame and interp1 is setup each scanline, if multiple buffers are positioned side-by-side possibly multiple times.
+The default setting is to use interp0 for attribute mode with 1 bit per pixel and 8 pixel wide color attributes (A1W8) which is most frequently used in text modes and interp1 for all others. Therefore interp0 is only setup once per frame and interp1 is setup each scanline, if multiple buffers are positioned side-by-side possibly multiple times.
 
 You may set the interpolators to the modes you actually use to save setup time allowing you to display configurations which are otherwise not stable. 
 
