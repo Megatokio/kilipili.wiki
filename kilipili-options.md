@@ -78,11 +78,21 @@ add_compile_definitions(MALLOC_EXTENDED_VALIDATION=1)
 ```
 
 
-**OPTION_FF_FS_TINY** OFF
+**FF_FS_TINY** OFF
 
-This sets whether the FatFS shall use the normal or the tiny implementation. *tiny* reduces the size of `FatFiles` but increases the number of sector read and write accesses to the block device. Use this only if you run out of memory.
+This is no cmake variable but a #define evaluated by the FatFS module. This sets whether the FatFS shall use the normal or the tiny implementation. *tiny* reduces the size of `FatFiles` but increases the number of sector reads and writes by the block device. Use this only if you run out of memory.
 
-The #define set by this cmake option is named `FF_FS_TINY`.
+´´´
+option(OPTION_FF_FS_TINY "minimize ram usage in FatFS" OFF)
+add_compile_definitions( 
+    ON=1 OFF=0
+    FF_FS_TINY=${OPTION_FF_FS_TINY} )
+´´´
+or simply
+´´´
+add_compile_definitions(FF_FS_TINY=1)
+´´´
+
 
 
 **OPTION_MEMORY_ID** ON
