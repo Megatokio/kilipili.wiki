@@ -171,7 +171,7 @@ The scanline renderers are optimized for word-aligned access where possible. Esp
 
 
 
-**TEMPMEM_SIZE0** 1000 
+**TEMPMEM_SIZE0** 1000  
 lib kilipili contains a cstring library which requires a tempmem pool for storing temporary strings, mostly results of string functions. On a desktop computer the pool grows indefinitely until the program decides to flush it. On a microcontroller this is not an option and a cyclic buffer is used instead and strings are overwritten when the allocation wraps around. If you decide to use the cstring library yourself or make otherwise heavy use of this feature you may want to increase this size. For kilipili itself 2k is already overkill.
 
 This setting is not set by any kilipili CMakeLists.txt file but you may set it in your main cmake file before `add_subdirectory(kilipili)` like this:
