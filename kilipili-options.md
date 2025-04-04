@@ -72,9 +72,9 @@ This flag is evaluated by the FatFS module. This sets whether the FatFS shall us
 
 This flag is not set by any kilipili cmake file but you can set this flag by including the following lines in your `CMakeLists.txt` file before `add_subdirectory(kilipili)`:
 
-´´´
+```
 add_compile_definitions(FF_FS_TINY=1)
-´´´
+```
 
 
 
