@@ -1,6 +1,7 @@
 ## kilipili options
 
 kilipili defines some options in it's cmake files. Your IDE should allow you to change them without modifying the CMakeLists.txt files. 
+
 **AUDIO_DEFAULT_SAMPLE_FREQUENCY**
 
 The default sample frequency for audio output. The frequency can normally not be matched exactly but will approximated as close as possible. The sample frequnecy can be set at runtime with `AudioController::setSampleFrequency()`.
