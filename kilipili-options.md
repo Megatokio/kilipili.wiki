@@ -31,6 +31,8 @@ Set the default size of a BlockDevice in the program flash. This value is used i
 The size of the flash blockdevice must be a multiple of the flash erase sector size which is 4 kB.  
 If Preferences are enabled then one erase sector is silently subtracted from the flash blockdevice size for the preferences.
 
+The flash blockdevice normally survives reprogramming of the program flash unless it is overwritten by the program.
+
 **FLASH_PREFERENCES** 4*1024
 
 Set the memory allocated for preferences in flash. The default value is 1 flash erase sector which is 4 kB. The preferences are stored at the end of the flash. The preferences survive reprogramming of the program flash and may even be shared between different programs on the same pico.
