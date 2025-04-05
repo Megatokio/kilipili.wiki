@@ -37,17 +37,16 @@ For the options which can be set in the cmake files see [[kilipili options]].
 
 ```cpp
 // VGA Video 800 x 600 pixel
-// with 8x12 pixel true color attributes (character size used in PicoTerm)
+// with 8x12 pixel true color attributes (character size used in TextVDU)
 
-#include "hid_handler.h"
 #include "kilipili/Graphics/Pixmap_wAttr.h"
 #include "kilipili/Graphics/TextVDU.h"
 #include "kilipili/USBHost/USBKeyboard.h"
+#include "kilipili/USBHost/hid_handler.h"
 #include "kilipili/Video/FrameBuffer.h"
 #include "kilipili/Video/VideoController.h"
 #include "kilipili/utilities/Dispatcher.h"
 #include "pico/stdio.h"
-#include <tusb.h>
 
 int main()
 {
@@ -85,7 +84,6 @@ int main()
 	Dispatcher::addHandler(&pollUSB);
 	for (;;)
 	{
-		tuh_task();
 		int c = USB::getChar(); // from attached USB keyboard
 		if (c > 0) picoterm->printf("%c", c);
 		else Dispatcher::run(100);
