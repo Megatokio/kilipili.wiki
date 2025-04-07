@@ -137,9 +137,15 @@ A short walk-through through the board description file for the kiboard example 
 #define VIDEO_PIXEL_BCOUNT 4
 
 // Audio
-// there may be an additional define needed for I²S audio. tbd.
-#define PICO_AUDIO_LEFT_CHANNEL  28
-#define PICO_AUDIO_RIGHT_CHANNEL 26
+#define PICO_AUDIO_SIGMA_DELTA
+#define PICO_AUDIO_LEFT_PIN      28
+#define PICO_AUDIO_RIGHT_PIN     26
+
+// other Audio options:
+// #define PICO_AUDIO_NONE
+// #define PICO_AUDIO_BUZZER
+// #define PICO_AUDIO_I2S
+// #define PICO_AUDIO_PWM
 
 // SDCard
 // define the GPIO pins used for the SD card. GPIO 16 to 19 are for the SPI block #0. See Pico board above.
@@ -149,6 +155,7 @@ A short walk-through through the board description file for the kiboard example 
 #define PICO_DEFAULT_SPI_CSN_PIN 17
 #define PICO_DEFAULT_SPI_SCK_PIN 18
 #define PICO_DEFAULT_SPI_TX_PIN  19
+#define PICO_DEFAULT_SPI_CLOCK	 10000000
 
 // I2C
 // I want to tinker with Wii devices so i use 2 I²C ports:
@@ -160,6 +167,6 @@ A short walk-through through the board description file for the kiboard example 
 #define PICO_SECOND_I2C_SDA_PIN 0
 #define PICO_SECOND_I2C_SCL_PIN 1
 
-// finally pull in Pico defaults for whatever we have not defined:
+// pull in Pico defaults
 #include "boards/pico.h"
 ```
