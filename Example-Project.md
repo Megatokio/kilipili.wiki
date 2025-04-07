@@ -8,19 +8,45 @@ I assume that you use cmake for building, as the pico-sdk makes that a requireme
 
 ## CMakeFiles.txt
 
-kilipili includes cmake files which will build it as a static library. Add kilipili as a submodule to your project and add at least the following lines at the appropriate place to your project's CMakeLists.txt:
+kilipili includes cmake files which will build it as a static library. Add kilipili as a submodule to your project's CMakeLists.txt as in this example:
 
 ```cmake
+cmake_minimum_required(VERSION 3.13)
+
+set(PROJECT YOUR_PROJECT_NAME)
+
 set(PICO_CXX_ENABLE_EXCEPTIONS 1)
 set(CMAKE_CXX_STANDARD 20)
-set(UNIT_TEST OFF)
+set(CMAKE_CXX_FLAGS_DEBUG   "${CMAKE_CXX_FLAGS_DEBUG}   -DDEBUG")
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -DRELEASE -DNDEBUG")
+set(MAKE_TOOLS OFF)
+set(PICO_SDK_PATH "../../pico-sdk")
+set(PICO_BOARD_HEADER_DIRS "kilipili/boards")
+
+include(pico_sdk_import.cmake)
+project(${PROJECT} CXX C ASM)
+pico_sdk_init()
 add_subdirectory(kilipili)
 
-#in target_link_libraries: 
-	kilipili
+add_compile_definitions(
+	ON=1 OFF=0
+	PICO_STDIO_USB=${PICO_STDIO_USB}
+	PICO_STDIO_UART=${PICO_STDIO_UART}
+)
 
-#in add_executable: (recommended)
+add_executable(${PROJECT}
 	kilipili/utilities/malloc.cpp
+	main.cpp
+)
+
+pico_enable_stdio_usb(${PROJECT} ${PICO_STDIO_USB})
+pico_enable_stdio_uart(${PROJECT} ${PICO_STDIO_UART})
+
+target_link_libraries(${PROJECT} PRIVATE 
+	kilipili
+)
+
+pico_add_extra_outputs(${PROJECT})
 ```
 
 ## Board description file in `/boards`
