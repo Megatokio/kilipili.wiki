@@ -4,7 +4,7 @@ kilipili defines some options in it's cmake files. Your IDE should allow you to 
 
 **AUDIO_DEFAULT_SAMPLE_FREQUENCY** 44100
 
-The default sample frequency for audio output. The frequency can normally not be matched exactly but will approximated as close as possible. The sample frequency can be set at runtime with `AudioController::setSampleFrequency()`.
+The default sample frequency for audio output. The frequency can normally not be matched exactly but will approximated as close as possible. The sample frequency can be set at runtime with `Audio::setSampleFrequency()`.
 
 **AUDIO_DMA_BUFFER_SIZE** 256
 
@@ -12,13 +12,13 @@ Size of the DMA buffer used to supply the audio hardware, measured in number of 
 
 **AUDIO_INPUT_BUFFER_ON_STACK** OFF
 
-The function which collects the audio from the registered audio sources, `AudioController::fillBuffer()`, uses a buffer which is normally allocated statically. This is done because the audio interrupt already allocates a lot of memory on the stack of core0 and you may experience stack overflows due to that. 
+The function which collects the audio from the registered audio sources, `Audio::fillAudioBuffer()`, uses a buffer which is normally allocated statically. This is done because the audio interrupt already allocates a lot of memory on the stack of core0 and you may experience stack overflows due to that. 
 
-If you don't use an interrupt but feed audio by calling `AudioController::fillBuffer()` e.g. as a function registered with the Dispatcher, or if you are short of memory and have a good feeling of the stack usage of your program, then you can save the statically allocated memory by setting `AUDIO_INPUT_BUFFER_ON_STACK ON`. You may possibly want to reduce the `AUDIO_INPUT_BUFFER_SIZE` in this case too.
+If you don't use an interrupt but feed audio by calling `Audio::fillAudioBuffer()` e.g. as a function registered with the Dispatcher, or if you are short of memory and have a good feeling of the stack usage of your program, then you can save the statically allocated memory by setting `AUDIO_INPUT_BUFFER_ON_STACK ON`. You may possibly want to reduce the `AUDIO_INPUT_BUFFER_SIZE` in this case too.
 
 **AUDIO_INPUT_BUFFER_SIZE** 64
 
-`AudioController::fillBuffer()` uses a buffer to receive the audio from the registered audio sources, which is normally allocated statically or possibly on stack. The default size is 64 audio frames (mono samples or stereo sample pairs). You can reduce this size to save ram. The size does not need to be a power of 2. This also reduces the size of buffers used by some `AudioSources`. 
+`Audio::fillAudioBuffer()` uses a buffer to receive the audio from the registered audio sources, which is normally allocated statically or possibly on stack. The default size is 64 audio frames (mono samples or stereo sample pairs). You can reduce this size to save ram. The size does not need to be a power of 2. This also reduces the size of buffers used by some `AudioSources`. 
 
 **DEVICES_LARGE_FILE_SUPPORT** OFF
 
@@ -146,13 +146,13 @@ The possible modes are:
 
 Sets the maximum size of the array for prepared scanlines. This is normally also the maximum number of scanlines which can be rendered in advance, except for the low resolution double scanline modes 320x240, 400x300 and 512x384 which actually need two slots per scanline in this array. This array is an array of pointers only but it needs to be allocated aligned to it's size so you may waste some memory if setting it too high.
 
-The actually used number of prepared scanlines is set in `VideoController::startVideo()`.
+The actually used number of prepared scanlines is set in `Video::startVideo()`.
 
 The value must be a power of 2.
 
 
 **VIDEO_MAX_SYSCLOCK_MHz** 290  
-The `VideoController::startVideo()` function sets the system clock to a frequency based on the passed setting and based on calculated requirements. This setting let's you adjust how high the system clock can be set. From my experiments 290 MHz is the general 'just still safe' value.
+The `Video::startVideo()` function sets the system clock to a frequency based on the passed setting and based on calculated requirements. This setting let's you adjust how high the system clock can be set. From my experiments 290 MHz is the general 'just still safe' value.
 
 
 **VIDEO_OPTIMISTIC_A1W8** OFF  
