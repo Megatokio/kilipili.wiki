@@ -65,29 +65,23 @@ For the options which can be set in the cmake files see [[kilipili options]].
 // VGA Video 800 x 600 pixel
 // with 8x12 pixel true color attributes (character size used in TextVDU)
 
-#include "kilipili/Graphics/Pixmap_wAttr.h"
-#include "kilipili/Graphics/TextVDU.h"
-#include "kilipili/USBHost/USBKeyboard.h"
-#include "kilipili/USBHost/hid_handler.h"
-#include "kilipili/Video/FrameBuffer.h"
-#include "kilipili/Video/VideoController.h"
-#include "kilipili/utilities/Dispatcher.h"
-#include "pico/stdio.h"
+#include <kilipili.h>
+#include <pico/stdio.h>
 
 int main()
 {
-	using namespace kio;
-	using namespace kio::Video;
-	using namespace kio::Graphics;
-	using namespace kio::USB;
+	using namespace kilipili;
+	using namespace kilipili::Video;
+	using namespace kilipili::Graphics;
+	using namespace kilipili::USB;
 
 	stdio_init_all();
 	initUSBHost();
 
 	auto* pixmap	  = new Pixmap<colormode_a1w8>(800, 600, attrheight_12px);
 	auto* framebuffer = new FrameBuffer<colormode_a1w8>(pixmap, nullptr);
-	VideoController::addPlane(framebuffer);
-	VideoController::startVideo(vga_mode_800x600_60);
+	addVideoPlane(framebuffer);
+	startVideo(vga_mode_800x600_60);
 
 	TextVDU* picoterm = new TextVDU(pixmap);
 	picoterm->cls();
