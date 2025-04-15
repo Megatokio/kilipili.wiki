@@ -8,7 +8,7 @@ I assume that you use cmake for building, as the pico-sdk makes that a requireme
 
 ## CMakeFiles.txt
 
-kilipili includes cmake files which will build it as a static library. Add kilipili as a submodule to your project's CMakeLists.txt as in this example:
+kilipili includes cmake files which will build it as a static library. Add kilipili as a subdirectory to your project's CMakeLists.txt as in this example:
 
 ```cmake
 cmake_minimum_required(VERSION 3.13)
@@ -35,7 +35,7 @@ add_compile_definitions(
 )
 
 add_executable(${PROJECT}
-	kilipili/utilities/malloc.cpp
+	kilipili/common/malloc.cpp
 	main.cpp
 )
 
