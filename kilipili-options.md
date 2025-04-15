@@ -115,8 +115,8 @@ The keyboard translation table can be set at runtime with `USB::setHidKeyTransla
 This enables the USB host mode to attach a keyboard and mouse.
 
 
-**USB_KEY_DELAY1**  
-**USB_KEY_DELAY**  
+**USB_KEY_DELAY1** 600  
+**USB_KEY_DELAY** 60  
 
 The `USB::getChar()` and `USB::getKeyEvent()` functions auto-repeat keys. These are the settings in ms for you to adjust.
 
