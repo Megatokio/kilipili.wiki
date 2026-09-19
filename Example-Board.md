@@ -2,9 +2,9 @@
 
 I have a Pimoroni VGA board, which is just the reference implementation of the Scanvideo project and built one board with a GPIO pin assignment which better suits me.
 
-## Scanvideo reference board `-DBOARD=vgaboard`
+## Scanvideo reference board `-DBOARD=vgaboard-i2s`
 
-Has RGB555 video output. SDCard is wired for 4-bit data and conflicts with serial port. Good for testing but i personally will not implement a 4-bit SDCard physical layer. Maybe someone else want's to.
+Has RGB555 video output. The SDCard can be accessed in 4-bit data mode, but this conflicts with the serial port which you may prefer to have available. The leftover pins are those needed for SPI data access to the SDCard. Lib kilipili also supports SPI on arbitrary pins and the provided vgaboard boards file configures lib kilipili for that.
 
 ## My personal board `-DBOARD=kiboard`
 
