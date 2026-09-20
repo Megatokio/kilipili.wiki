@@ -50,9 +50,9 @@ char[]   comment,0
 uint32   rbusz       buffer_assignment: 2 bits per register
 char[]   bitstream
 ```
-Each register has it's own LZ backref window. If the buffer is shared equally among all registers each register gets 1/16 of the overall buffer which is set with the `winbits`. But the buffer for each register can be reduced or increased or even set to 0 by the compressor to optimize buffer usage. This is indicated by 2 bytes for each register in `rbusz`.
+**rbusz**: Each register has it's own LZ backref window. If the buffer is shared equally among all registers each register gets 1/16 of the overall buffer which is set with the `winbits`. But the buffer for each register can be reduced or increased or even set to 0 by the compressor to optimize buffer usage. This is indicated by 2 bits for each register in `rbusz`.
 
-Each register has it's own bitstream but these are interleaved in the total `bitstream` of the file.
+**bitstream**: Each register has it's own bitstream, but the bitstreams for all 16 registers are interleaved in the total `bitstream` of the file.
 
 
 #### YMMFileConverter Algorithm
