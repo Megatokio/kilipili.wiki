@@ -28,9 +28,7 @@ See also the Wiki page for the RsrcFileWriter.
 
 #### class YMMusicPlayer
 
-The decoder is Audio::YMMusicPlayer. This class is a subclass of class AudioSource and designed to be added to the AudioController as a audio source. It has member functions to play a single file, a directory, pause audio, repeat a file or a directory. 
-
-It has a `run()` member function which is to be called by your main round-robin dispatcher loop. 
+Class Audio::YMMusicPlayer is the decoder and player for *ymm* files. When constructed it adds itself to the Dispatcher list and is therefore run whenever Dispatcher::run() is called, but YMMusicPlayer.run() can also be called directly. While playing it adds itself as an AudioSource to the AudioController. It has member functions to play a single file, a directory, pause audio, repeat a file or a directory. 
 
 The YMMusicPlayer object is currently 600 bytes in size which adds to the buffer size, which is allocated as needed by the played file.
 
