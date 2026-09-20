@@ -73,6 +73,6 @@ __WARNING:__ I don't know what i'm doing here!
 
 #### panic(...)
 
-`kio::panic(...)` in "utilities/" checks the heap and dumps it along with the panic error message.
+`kilipili::panic(...)` in "common/memory.cpp" checks the heap and dumps it along with the panic error message.
 
 
