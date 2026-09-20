@@ -74,7 +74,7 @@ As an example here is my personal board.
 It has RGB444 VGA output, using 14 pins of the available 26 GPIO pins in total. I recommend to use the left side of the board for VGA. 
 Then there is a serial-to-USB adapter connected, which can also power the board if the USB is disconnected from my desktop computer to attach a keyboard in host mode.  
 A SD card adapter is connected to GPIO 16 to 19. The SD card is accessed in SPI serial mode. I recommend this position for the SD card.
-Two pins are used for audio output which happen to be (for some purpose) two of the ADC pins. My plan is to use delta-sigma output.
+Two pins are used for audio output which happen to be (for some purpose) two of the ADC pins. I use SigmaDelta audio which is astonishingly good and cheap to build.
 And i want to experiment a little with Wii controls and therefore there are two I²C ports.
 
 ```
