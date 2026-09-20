@@ -22,7 +22,7 @@
 - [[RsrcFS]]
 - [[FatFS]]
 - [[RamFile]]
-- [[StdFile]] a FILE wrapper used by the desktop tools
+- [[StdFile]] a wrapper for `FILE` used by the desktop tools
 
 ### Misc:
 - [[Preferences]]
