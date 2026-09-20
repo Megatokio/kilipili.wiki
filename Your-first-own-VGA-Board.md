@@ -8,7 +8,7 @@ Here i want to provide a step-by-step introduction to your first own VGA board.
 * The 'board'  description file
 
 ### Buy a finished board
-The Raspberry foundation has published a board design which has been manufactured and is sold by some dealers, most notably by Pimoroni. This board offers RGB555 video and 2 methods of audio for experimenting, but the SD card is attached in 4 bit parallel mode which i don't plan to implement for lib kilipili (maybe you want?) and it shares pins with the serial port. Overall they wanted just to much for the available pins. But if you don't want to build any own hardware this is the obvious place to start.
+The Raspberry foundation has published a board design which has been manufactured and is sold by some dealers, most notably by Pimoroni. This board offers RGB555 video and 2 methods of audio for experimenting, the SD card can be accessed in 4 bit mode but this conflicts with the onboard jumper/header for the serial port. Luckily it can also be accessed in 1 bit SPI mode, though on unusual pins. Lib *kilipili* supports any pin assignment for SPI by using a PIO SPI implementation. If you don't want to build any own hardware this is the obvious place to start.
 
 
 ### How many colors
