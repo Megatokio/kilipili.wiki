@@ -14,5 +14,5 @@ It started off with a VGA video library, as i tried to understand what Scanvideo
 - [[Video]]/
 - [[boards]]/
 - [[common]]/
-- [[malloc()]] replacement in lib kilipili
+- [[malloc]] replacement in lib kilipili
 
