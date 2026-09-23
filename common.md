@@ -18,7 +18,7 @@
 
 ### Other Headers
 
-- [cdefs](../README.md)
+- [cdefs](../blob/main/common/cdefs.h)
 - [[standard_types]]
 
 - [[cstrings]]
