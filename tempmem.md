@@ -36,12 +36,12 @@ It is primarily intended to allow a function to return a cstring. As such it is 
 
 Therefore the user must actively purge the tempmem buffer. There are 2 basic tools:
 
-- **purge_tempmem()**
+`purge_tempmem();`
 
 This trims the tempmem buffer back to it's last 'save' state. If you haven't defined a save position, the entire buffer (of this core) is purged.
 Your application should contain this call at low function level in the main processing loop(s).
 
-- **TempMemSave \_;**
+`TempMemSave \_;`
 
 An instance of this class creates a tempmem save point in it's constructor and restores (purges) tempmem in it's destructor. Calls to `purge_tempmem()` during it's lifetime will only purge up to the safe position.
 Functions which do a lot of string manipulations or which do _some_ string manipulations in a loop, directly or indirectly in called functions, should create a TempMemSave and call purge_tempmem() in the loop. You can even nest them, if that makes sense.
