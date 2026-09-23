@@ -4,22 +4,21 @@
 ### Classes
 
 - [[Array]]
-- [[DiskLight]]
-- [[Dispatcher]]
-- [[FlexQueue]]
-- [[Led]]
+- [[DiskLight]] provide a disk activity light
+- [[Dispatcher]] for timed events or paralell jobs
+- [[FlexQueue]] automatically growing queue
 - [[LoadSensor]]
-- [[Logger]]
+- [[Logger]] buffer for log messages
 - [[Mutex]]
-- [[Queue]]
-- [[RCPtr]]
-- [[Xoshiro128]]
-- [[Xoshiro256]]
+- [[Queue]] for sending data to/from an interrupt or the other core
+- [[RCPtr]] reference counting smart pointer
+- [[Xoshiro128]] 32 bit random number generator
+- [[Xoshiro256]] 64 bit version of Xoshiro (don't use, use Xoshiro128)
 
 ### Other Headers
 
-- [cdefs](../blob/main/common/cdefs.h)
-- [[standard_types]]
+- [cdefs](../blob/main/common/cdefs.h) - commonly used #defines
+- [standard_types](../blob/main/common/standard_types.h) - basic typedefs used in *lib kilipili*
 
 - [[cstrings]]
 - [[geometry]]
@@ -37,6 +36,7 @@
 - algorithms
 - basic_math
 - sort
+- Led
 
 - no_copy_move
 - relational_operators
