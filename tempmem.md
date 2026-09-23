@@ -1,6 +1,6 @@
 ## Temporary memory
 
-*tempmem* mainly provides temporary memory for [[cstrings]] but it may used for other simple structs without destructor as well.
+*tempmem* mainly provides temporary memory for [[cstrings]] but it may also be used for other simple structs without destructor as well.
 
 You get it with
 
@@ -10,7 +10,7 @@ You get it with
 
 It is **not** meant to store strings in a context which outlives the last tempmem save position, e.g. in a global object.
 
-You can easily copy it over using
+You can copy a temporary cstring into a heap-allocated string (`for delete[]`) using
 
 - `newcopy(cstr)`
 
