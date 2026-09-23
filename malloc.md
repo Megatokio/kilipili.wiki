@@ -75,6 +75,6 @@ __WARNING:__ I don't know what i'm doing here!
 
 #### panic(...)
 
-`kilipili::panic(...)` in [[common/memory.cpp|memory]] checks the heap and dumps it along with the panic error message.
+`kilipili::panic(...)` in [[memory]] checks the heap and dumps it along with the panic error message.
 
 
