@@ -18,7 +18,7 @@
 
 ### Other Headers
 
-- [cdefs](../kilipili/README.md)
+- [cdefs](../README.md)
 - [[standard_types]]
 
 - [[cstrings]]
