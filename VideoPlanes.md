@@ -8,15 +8,15 @@ template class FrameBuffer is a subclass of class VideoPlane with it's concrete 
 
 VideoPlanes & FrameBuffers:
 - [VideoPlane](#class_videoplane)
-- [FrameBuffer](template_class_framebuffer)
+- [FrameBuffer](#template_class_framebuffer)
 - [FrameBuffer_SimpleCharMap](#class_framebuffersimplecharmap)
 - [FrameBuffer_CharMap](#class_framebuffercharmap)
 - [HamImageVideoPlane](#class_hamimagevideoplane)
 - [UniColorBackdrop](#class_UniColorBackdrop)
 
 Others:
-- [Layouts](VideoLayouts.md)
-- [Sprites & MousePointer](VideoSprites.md)
+- [Layouts](VideoLayouts)
+- [Sprites & MousePointer](VideoSprites)
 
 
 ---
@@ -60,26 +60,31 @@ data member: `RenderFu\* **render_fu**`
 For reference you can look up the default implementations in [Video/VideoPlane.cpp](../blob/main/Video/VideoPlane.cpp) or take a look of the implementation in [Video/UniColorBackdrop.cpp](../blob/main/Video/UniColorBackdrop.cpp).
 
 ---
+
 ### template class FrameBuffer
 
 header file [Video/FrameBuffer.h](../blob/main/Video/FrameBuffer.h)
 
 ---
+
 ### class FrameBuffer<SimpleCharMap<>>
 
 header file [Video/FrameBuffer_SimpleCharMap.h](../blob/main/Video/FrameBuffer_SimpleCharMap.h)
 
 ---
+
 ### class FrameBuffer<CharMap<>>
 
 header file [Video/FrameBuffer_CharMap.h](../blob/main/Video/FrameBuffer_CharMap.h)
 
 ---
+
 ### class HamImageVideoPlane
 
 header file [Video/FrameBuffer_HamImageVideoPlane.h](../blob/main/Video/FrameBuffer_HamImageVideoPlane.h)
 
 ---
+
 ### class UniColorBackdrop
 
 header file [Video/UniColorBackdrop.h](../blob/main/Video/UniColorBackdrop.h)
