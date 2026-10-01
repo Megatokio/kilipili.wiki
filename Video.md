@@ -49,8 +49,8 @@ This struct contains all timing data for a specific VGA mode. The header file co
 ```
 
 The larger the screen the higher the CPU clock needs to be to display anything useful.  
-The standard graphics based mode with attributes `colormode_a1w8` displays properly up to `vga_mode_1024x768_60` in release builds.  
-The standard character based mode (with forground & background colors, bold and underline attributes) displays up to `vga_mode_800x600_60` in release build.
+The standard Pixmap based mode with true color attributes `colormode_a1w8` displays properly up to `vga_mode_1024x768_60` in release builds. (at 280 MHz)  
+The standard character based mode (with foreground & background indexed colors, bold and underline attributes) displays up to `vga_mode_800x600_60` in release build. (at 260 MHz)
 
 The currently active video mode is visible in the global variable `vga_mode`. (read-only!)  
 The program can define and set it's own video mode.
@@ -98,7 +98,7 @@ In addition the `CMakeLists.txt` file defines some settings which are converted 
   Upper limit for the system clock set by start_video_backend()
 - **VIDEO_MAX_SCANLINE_BUFFERS**
   Default: 16  
-  Max. size of the rolling scanline buffer. See [ScanlineBuffer.h](../blob/main/ScanlineBuffer.h). The default should be good in most cases. Can be reduced to desperately save a few bytes of RAM. It defines the size of an array of pointers.
+  Maximum size of the rolling scanline buffer. See [ScanlineBuffer.h](../blob/main/ScanlineBuffer.h). The default should be good in most cases. Can be reduced to desperately save a few bytes of RAM. It defines the size of an array of pointers.
 - **VIDEO_INTERP0_MODE**
 - **VIDEO_INTERP1_MODE**
   See [ScanlineRenderer.h](../blob/main/ScanlineRenderer.h)  
