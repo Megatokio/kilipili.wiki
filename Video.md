@@ -10,9 +10,9 @@ The VideoController:
 - [Video frontend](#video_frontend)
 - [VideoBackend](#videobackend)
 - [struct VgaMode](#struct_vgamode)
-- [VideoPlanes & FrameBuffers](VideoPlanes.md)
-- [Layouts](VideoLayouts.md)
-- [Sprites & MousePointer](VideoSprites.md)
+- [VideoPlanes & FrameBuffers](VideoPlanes)
+- [Layouts](VideoLayouts)
+- [Sprites & MousePointer](VideoSprites)
 
 
 ---
