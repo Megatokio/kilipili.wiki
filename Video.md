@@ -9,7 +9,7 @@ Everything video related lives in the namespace `kilipili::Video`.
 The VideoController:
 - [Video frontend](#video_frontend)
 - [VideoBackend](#videobackend)
-- [VgaMode](#struct_vgamode)
+- [struct VgaMode](#struct_vgamode)
 - [VideoPlanes & FrameBuffers](VideoPlanes.md)
 - [Layouts](VideoLayouts.md)
 - [Sprites & MousePointer](VideoSprites.md)
@@ -21,29 +21,29 @@ header file: [Video/VgaMode.h](../blob/main/Video/VgaMode.h)
 
 This struct contains all timing data for a specific VGA mode. The header file contains definitions for the standard and some non-standard VGA modes. The names should be self-explanatory:
 ```
-vga_mode_640x480_60
-vga_mode_320x240_60: half-size version
-vga_mode_160x120_60: quarter-size version
+  vga_mode_640x480_60
+  vga_mode_320x240_60: half-size version
+  vga_mode_160x120_60: quarter-size version
 
-vga_mode_800x600_60
-vga_mode_400x300_60
-vga_mode_200x150_60
+  vga_mode_800x600_60
+  vga_mode_400x300_60
+  vga_mode_200x150_60
 
-vga_mode_1024x768_60
-vga_mode_512x384_60
-vga_mode_256x192_60
+  vga_mode_1024x768_60
+  vga_mode_512x384_60
+  vga_mode_256x192_60
 
-vga_mode_1280x768_60
-vga_mode_640x384_60
-vga_mode_320x192_60
+  vga_mode_1280x768_60
+  vga_mode_640x384_60
+  vga_mode_320x192_60
 
-vga_mode_1360x768_60: this is VESA mode 1366\*768@60Hz REDUCED BLANKING
+  vga_mode_1360x768_60: this is VESA mode 1366*768@60Hz REDUCED BLANKING
 
-**50 Hz modes. All non-standard!:**
-vga_mode_640x480_50
-vga_mode_320x240_50
-vga_mode_1024x768_50
-vga_mode_512x384_50
+  50 Hz modes. All non-standard!:
+  vga_mode_640x480_50
+  vga_mode_320x240_50
+  vga_mode_1024x768_50
+  vga_mode_512x384_50
 ```
 
 The larger the screen the higher the CPU clock needs to be to display anything useful.
@@ -79,7 +79,7 @@ header file: [Video/Video.h](../blob/main/Video/Video.h)
 
 header file: [Video/VideoBackend.h](../blob/main/Video/VideoBackend.h)
 
-Many settings are read from the board header file in [boards/](../tree/main/noards).
+Many settings are read from the board header file in [boards/](../tree/main/boards).
 In addition the `CMakeLists.txt` file defines some settings which are converted into #defines:
 
 - **VIDEO_OPTIMISTIC_A1W8 = ON|OFF**
