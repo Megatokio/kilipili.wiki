@@ -20,30 +20,31 @@ The VideoController:
 header file: [Video/VgaMode.h](../blob/main/Video/VgaMode.h)
 
 This struct contains all timing data for a specific VGA mode. The header file contains definitions for the standard and some non-standard VGA modes. The names should be self-explanatory:
+```
+vga_mode_640x480_60
+vga_mode_320x240_60: half-size version
+vga_mode_160x120_60: quarter-size version
 
-  vga_mode_640x480_60
-  vga_mode_320x240_60: half-size version
-  vga_mode_160x120_60: quarter-size version
+vga_mode_800x600_60
+vga_mode_400x300_60
+vga_mode_200x150_60
 
-  vga_mode_800x600_60
-  vga_mode_400x300_60
-  vga_mode_200x150_60
+vga_mode_1024x768_60
+vga_mode_512x384_60
+vga_mode_256x192_60
 
-  vga_mode_1024x768_60
-  vga_mode_512x384_60
-  vga_mode_256x192_60
+vga_mode_1280x768_60
+vga_mode_640x384_60
+vga_mode_320x192_60
 
-  vga_mode_1280x768_60
-  vga_mode_640x384_60
-  vga_mode_320x192_60
-
-  vga_mode_1360x768_60: this is VESA mode 1366\*768@60Hz REDUCED BLANKING
+vga_mode_1360x768_60: this is VESA mode 1366\*768@60Hz REDUCED BLANKING
 
 **50 Hz modes. All non-standard!:**
-  vga_mode_640x480_50
-  vga_mode_320x240_50
-  vga_mode_1024x768_50
-  vga_mode_512x384_50
+vga_mode_640x480_50
+vga_mode_320x240_50
+vga_mode_1024x768_50
+vga_mode_512x384_50
+```
 
 The larger the screen the higher the CPU clock needs to be to display anything useful.
 The standard graphics based mode with attributes `colormode_a1w8` displays properly up to `vga_mode_1024x768_60` in release builds.
@@ -58,6 +59,7 @@ The program can define and set it's own video mode.
 header file: [Video/Video.h](../blob/main/Video/Video.h)
 
 #### Functions:
+```
   void startVideo(VgaMode, system_clock, scanline_buffer_count)
   void stopVideo()
   bool isVideoRunning()
@@ -70,6 +72,7 @@ header file: [Video/Video.h](../blob/main/Video/Video.h)
   void waitForVBlank()
   void waitForScanline(int scanline)
   int current_scanline()
+```
 
 
 ### VideoBackend
