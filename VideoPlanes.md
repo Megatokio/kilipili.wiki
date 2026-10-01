@@ -7,12 +7,12 @@ class VideoPlane is the base class for everything which can be added to the vide
 template class FrameBuffer is a subclass of class VideoPlane with it's concrete implementations displaying mostly Pixmap based or CharMap based backing stores.
 
 VideoPlanes & FrameBuffers:
-- [VideoPlane](#class_videoplane)
-- [FrameBuffer](#template_class_framebuffer)
-- [FrameBuffer_SimpleCharMap](#class_framebuffersimplecharmap)
-- [FrameBuffer_CharMap](#class_framebuffercharmap)
-- [HamImageVideoPlane](#class_hamimagevideoplane)
-- [UniColorBackdrop](#class_UniColorBackdrop)
+- [VideoPlane](#class-videoplane)
+- [FrameBuffer](#template_class-framebuffer)
+- [FrameBuffer_SimpleCharMap](#class-framebuffersimplecharmap)
+- [FrameBuffer_CharMap](#class-framebuffercharmap)
+- [HamImageVideoPlane](#class-hamimagevideoplane)
+- [UniColorBackdrop](#class-UniColorBackdrop)
 
 Others:
 - [Layouts](VideoLayouts)
