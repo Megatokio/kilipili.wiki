@@ -62,19 +62,19 @@ data member: RenderFu\* **render_fu**
 For reference you can look up the default implementations in [Video/VideoPlane.cpp](../blob/main/Video/VideoPlane.cpp) or take a look of the implementation in [Video/UniColorBackdrop.cpp](../blob/main/Video/UniColorBackdrop.cpp).
 
 ---
-### template class FrameBuffer<Pixmap<>>
+### template class FrameBuffer\<Pixmap\<>>
 
-header file [Video/FrameBuffer.h](../blob/main/Video/FrameBuffer.h)
-
----
-### class FrameBuffer<SimpleCharMap<>>
-
-header file [Video/FrameBuffer_SimpleCharMap.h](../blob/work/Video/FrameBuffer_SimpleCharMap.h)
+header file [Video/FrameBuffer.h](../blob/main/Video/FrameBuffer<Pixmap>.h)
 
 ---
-### template class FrameBuffer<CharMap<>>
+### class FrameBuffer\<SimpleCharMap\<>>
 
-header file [Video/FrameBuffer_CharMap.h](../blob/work/Video/FrameBuffer_CharMap.h)
+header file [Video/FrameBuffer_SimpleCharMap.h](../blob/work/Video/FrameBuffer<SimpleCharMap>.h)
+
+---
+### template class FrameBuffer\<CharMap\<>>
+
+header file [Video/FrameBuffer_CharMap.h](../blob/work/Video/FrameBuffer<CharMap>.h)
 
 ---
 ### class HamImageVideoPlane

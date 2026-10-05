@@ -1,16 +1,16 @@
-# Boards i use for testing
+## Boards i use for testing
 
 I have a Pimoroni VGA board, which is just the reference implementation of the Scanvideo project and built one board with a GPIO pin assignment which better suits me.
 
-## Scanvideo reference board `-DBOARD=vgaboard-i2s`
+### Scanvideo reference board `-DBOARD=vgaboard-i2s`
 
 Has RGB555 video output. The SDCard can be accessed in 4-bit data mode, but this conflicts with the serial port which you may prefer to have available. The leftover pins are those needed for SPI data access to the SDCard. Lib kilipili also supports SPI on arbitrary pins and the provided vgaboard boards file configures lib kilipili for that.
 
-## My personal board `-DBOARD=kiboard`
+### My personal board `-DBOARD=kiboard`
 
 Has RGB444 video output, SPI interface for SDCard, sigma-delta stereo audio output, 2 I²C ports to connect WII devices and a serial port. This what i'm targeting for.
 
-### GPIO assignment
+#### GPIO assignment
 
 ```
     SDA I²C --- 0          Vbus --+

@@ -1,4 +1,4 @@
-# Example Project 
+## Example Project 
 
 **Files**
 - *note: i want to include a `example.zip` in the project.*
@@ -6,7 +6,7 @@
 
 I assume that you use cmake for building, as the pico-sdk makes that a requirement. I don't like cmake.
 
-## CMakeFiles.txt
+### CMakeFiles.txt
 
 kilipili includes cmake files which will build it as a static library. Add kilipili as a subdirectory to your project's CMakeLists.txt as in this example:
 
@@ -49,17 +49,17 @@ target_link_libraries(${PROJECT} PRIVATE
 pico_add_extra_outputs(${PROJECT})
 ```
 
-## Board description file in `/boards`
+### Board description file in `/boards`
 
 Board descriptions are taken from folder `kilipili/boards` so you don't need to add custom files to the default place in the pico-sdk to keep it clean. If you have a board with a description in the SDK then it is not neccessary to copy it over to this folder, but it may be needed if you want to make additions to it. 
 
 Otherwise create your own board description in `kilipili/boards`. You can start off by copying `kiboard.h` or any other. But see [[kiboard.h]] for the required settings.  
 
-## kilipili options
+### kilipili options
 
 For the options which can be set in the cmake files see [[kilipili options]].
 
-## Minimal program
+### Minimal program
 
 ```cpp
 // VGA Video 800 x 600 pixel

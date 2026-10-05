@@ -24,7 +24,7 @@ If you don't use an interrupt but feed audio by calling `Audio::fillAudioBuffer(
 
 The file system normally uses 32 bit integers to address positions inside files which is sufficient for up to 4 GB. This flag can be set to ON to use 64 bit integers, if you ever need this.
 
-**FLASH_BLOCKDEVICE** 300*1024
+**FLASH_BLOCKDEVICE** 300\*1024
 
 Set the default size of a BlockDevice in the program flash. This value is used if you format the QspiFlashDevice using `Devices::makeFS("flash","FAT")`. The size is stored in the Preferences, if not disabled, and the value from the Preferences is subsequently used in `Devices::mount("flash")`. If Preferences are disabled then `FLASH_BLOCKDEVICE` is used for `mount()` too.
 
@@ -33,7 +33,7 @@ If Preferences are enabled then one erase sector is silently subtracted from the
 
 The flash blockdevice normally survives reprogramming of the program flash unless it is overwritten by the program.
 
-**FLASH_PREFERENCES** 4*1024
+**FLASH_PREFERENCES** 4\*1024
 
 Set the memory allocated for preferences in flash. The default value is 1 flash erase sector which is 4 kB. The preferences are stored at the end of the flash. The preferences survive reprogramming of the program flash and may even be shared between different programs on the same pico.
 
@@ -162,22 +162,16 @@ The scanline render function for colormode `a1w8` (truecolor attributes with 1 b
 **VIDEO_SUPPORT_400x300_A1W8** ON  
 The scanline renderers are optimized for word-aligned access where possible. Especially the a1w8 mode (8 pixel wide true color attributes) is optimized to the max to make video resolution of 1024x768 in this mode possible. Unlucky enough, 400x300 is only half-word-aligned and 200x150 even has an odd line width measured in bytes. If you want to use these modes for low-res low-memory colorful content you can enable support for these modes. The major drawback is that this adds code to the very limited core1 stack area. Therefore set them to OFF if you don't need them. They are enabled by default just if someone doesn't read this. **;-)**
 
-
-
-**TEMPMEM_SIZE0** 1000  
-lib kilipili contains a cstring library which requires a tempmem pool for storing temporary strings, mostly results of string functions. On a desktop computer the pool grows indefinitely until the program decides to flush it. On a microcontroller this is not an option and a cyclic buffer is used instead and strings are overwritten when the allocation wraps around. If you decide to use the cstring library yourself or make otherwise heavy use of this feature you may want to increase this size. For kilipili itself 2k is already overkill.
-
-This setting is not set by any kilipili CMakeLists.txt file but you may set it in your main cmake file before `add_subdirectory(kilipili)` like this:
-
+**VIDEO_SCANLINE_RENDERER_SECTION** XRAM
+Normally lib kilipili tries to put scanline renderers in the 4k memory page with the core 1 stack, which gives best performance and does not subtract from the normal ram. This is normally fine, but if you decide to include many different video modes, then the number of scanline renderers goes up and this section overflows. Then you may decide to set this define to RAM. Both XRAM and RAM are itself macros defined in cdefs.h:
 ```
-add_compile_definitions(TEMPMEM_SIZE0=2000)
+#define XRAM ".scratch_x"	  // the 4k core1 stack page
+#define RAM	 ".time_critical" // general ram
+```
+This applies only to renderers predefined in the library and some even ignore this setting and go always into XRAM.
+Own renderers and renderers instantiated from templates are assigned a section when defined or instantiated. e.g.:
+```
+void __section(XRAM ".ham") HamImageVideoPlane::do_render( //
+	VideoPlane* vp, int row, int width, uint32* framebuffer) noexcept
 ```
 
-**TEMPMEM_SIZE1** 320  
-Same for core 1. Core 1 is dedicated for the video engine which currently uses cstrings just for logging only. If you run additional code on core1 or in the future then this size may need to be set to a higher value.
-
-This setting is not set by any kilipili CMakeLists.txt file but you may set it in your main cmake file before `add_subdirectory(kilipili)` like this:
-
-```
-add_compile_definitions(TEMPMEM_SIZE1=200)
-```

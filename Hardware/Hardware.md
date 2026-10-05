@@ -1,4 +1,4 @@
-# Random Thoughts on Hardware
+## Random Thoughts on Hardware
 
 - [[Example Board]]
 - [[Example Project]]
