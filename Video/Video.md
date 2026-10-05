@@ -91,17 +91,17 @@ In addition the `CMakeLists.txt` file defines some settings which are converted 
 - **VIDEO_SUPPORT_200x150_A1W8**
 - **VIDEO_SUPPORT_400x300_A1W8**
   Default: ON  
-  File: [ScanlineRenderer.h](../blob/main/ScanlineRenderer.h)  
+  File: [ScanlineRenderer.h](../blob/main/Video/ScanlineRenderer.h)  
   This extremely small screen sizes result in screen data not aligned to int32 boundary. The standard renderer for `colormode_a1w8` is optimized for int32 aligned screen data. In order to display this colormode in these screen sizes slightly less optimized scanline renderers must be used. If you don't use `colormode_a1w8` in these screen sizes you can turn support OFF. The default is ON because they will buserror if used anyway.
 - **VIDEO_MAX_SYSCLOCK_MHz**
   Default: 290 MHz  
   Upper limit for the system clock set by start_video_backend()
 - **VIDEO_MAX_SCANLINE_BUFFERS**
   Default: 16  
-  Maximum size of the rolling scanline buffer. See [ScanlineBuffer.h](../blob/main/ScanlineBuffer.h). The default should be good in most cases. Can be reduced to desperately save a few bytes of RAM. It defines the size of an array of pointers.
+  Maximum size of the rolling scanline buffer. See [ScanlineBuffer.h](../blob/main/Video/ScanlineBuffer.h). The default should be good in most cases. Can be reduced to desperately save a few bytes of RAM. It defines the size of an array of pointers.
 - **VIDEO_INTERP0_MODE**
 - **VIDEO_INTERP1_MODE**
-  See [ScanlineRenderer.h](../blob/main/ScanlineRenderer.h)  
+  See [ScanlineRenderer.h](../blob/main/Video/ScanlineRenderer.h)  
   Defines how the two interpolators of core 1 are used. The default should be good for most cases. Just take a look at the header file if you want to optimize them for your use case.
 
 

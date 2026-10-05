@@ -100,7 +100,7 @@ header file: [Graphics/Pixmap.h](../blob/main/Graphics/Pixmap.h)
 
 ---
 #template class Pixmap_wAttr
-header file: [Graphics/Pixmap_wAttr.h](../blob/main/Graphics/Pixmap_mAttr.h)
+header file: [Graphics/Pixmap_wAttr.h](../blob/main/Graphics/Pixmap_wAttr.h)
 
 
 
