@@ -1,5 +1,6 @@
 ## Graphics
 
+- [class Font and System Fonts](Font)
 - [Color and ColorMap](Color)
 - [Canvas, Pixmap\<> and Pixmap_wAttr\<>](Canvas)
 - [CharMap\<> and SimpleCharMap](CharMap)
