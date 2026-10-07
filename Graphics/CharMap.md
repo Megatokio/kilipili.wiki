@@ -7,7 +7,7 @@ They can be printed at with their very basic print functions or using a Printer\
 
 ### class SimpleCharMap
 
-header file [Video/FrameBuffer_SimpleCharMap.h](../blob/work/Graphics/SimpleCharMap.h)
+header file [Graphics/SimpleCharMap.h](../blob/work/Graphics/SimpleCharMap.h)
 
 This class provides a pure 1-byte-per-character text array. The foreground and background color can be set and that's it.
 You can use one of the ascii fonts which have a bold or inverse copy of the character set in the upper half of the font and this way at least have one highlight possibility.
@@ -15,7 +15,7 @@ You can use one of the ascii fonts which have a bold or inverse copy of the char
 ---
 ### template class CharMap\<>
 
-header file [Video/FrameBuffer_CharMap.h](../blob/work/Graphics/CharMap.h)
+header file [Graphics/CharMap.h](../blob/work/Graphics/CharMap.h)
 
 This class provides a 2-byte-per-character array where each character is accompanied by an attribute byte. The template arguments define how this byte is used:
 

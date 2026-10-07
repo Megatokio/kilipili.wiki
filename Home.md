@@ -33,6 +33,8 @@ TODO
 
 **common/standard_types.h** provides the universal types as used in the library
 
+**cstr** a data type seen throughout the library: a `const char*` intented to be a c string.
+
 **common/cstrings.h** a c string library backed by `tempmem`. 
 
 **common/tempmem.h** a variant of an Arena memory management. Memory is tied to each core. Tempory memory is handed out as needed, most notably to cstring functions and piles up, so you must take actions:  
