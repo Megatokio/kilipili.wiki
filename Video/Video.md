@@ -99,10 +99,6 @@ In addition the `CMakeLists.txt` file defines some settings which are converted 
 - **VIDEO_MAX_SCANLINE_BUFFERS**
   Default: 16  
   Maximum size of the rolling scanline buffer. See [ScanlineBuffer.h](../blob/main/Video/ScanlineBuffer.h). The default should be good in most cases. Can be reduced to desperately save a few bytes of RAM. It defines the size of an array of pointers.
-- **VIDEO_INTERP0_MODE**
-- **VIDEO_INTERP1_MODE**
-  See [ScanlineRenderer.h](../blob/main/Video/ScanlineRenderer.h)  
-  Defines how the two interpolators of core 1 are used. The default should be good for most cases. Just take a look at the header file if you want to optimize them for your use case.
 
 
 

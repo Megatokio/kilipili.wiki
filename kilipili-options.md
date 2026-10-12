@@ -121,27 +121,6 @@ This enables the USB host mode to attach a keyboard and mouse.
 The `USB::getChar()` and `USB::getKeyEvent()` functions auto-repeat keys. These are the settings in ms for you to adjust.
 
 
-**VIDEO_INTERP0_MODE** 5  
-**VIDEO_INTERP1_MODE** -1
-
-The video output uses the interpolators of core1 in many display modes. Since the VideoController supports multiple overlapping buffers it is not possible to setup the interpolators once as required, but they must be setup per frame or even per scanline. These settings control optimization of the interpolator setups.
-
-The default setting is to use interp0 for attribute mode with 1 bit per pixel and 8 pixel wide color attributes (A1W8) which is most frequently used in text modes and interp1 for all others. Therefore interp0 is only setup once per frame and interp1 is setup each scanline, if multiple buffers are positioned side-by-side possibly multiple times.
-
-You may set the interpolators to the modes you actually use to save setup time allowing you to display configurations which are otherwise not stable. 
-
-It is possible to assign both interpolators to a fixed mode and then display a 3rd one, which just results in more setup time per scanline.
-
-The possible modes are:  
-```
-  -1:  any
-   0:  1 bit per pixel
-   1:  2 bit per pixel
-   2:  4 bit per pixel
-   3:  8 bit per pixel
-   5:  2 bit per 2 pixels for A1W8 color attributes mode
-```
-
 **VIDEO_MAX_SCANLINE_BUFFERS** 16
 
 Sets the maximum size of the array for prepared scanlines. This is normally also the maximum number of scanlines which can be rendered in advance, except for the low resolution double scanline modes 320x240, 400x300 and 512x384 which actually need two slots per scanline in this array. This array is an array of pointers only but it needs to be allocated aligned to it's size so you may waste some memory if setting it too high.
