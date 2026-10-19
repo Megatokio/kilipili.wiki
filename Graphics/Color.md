@@ -61,5 +61,5 @@ The `system_colormap` is intended for use with the primary FrameBuffer.
 It is a ColorMap\<colormode_i8> and can be used for any color depth, to show any .gif or a .ham image.  
 The macros `system_colormap_i1` etc. are a handy way to access the system_colormap in a different ColorMode.  
 The system_colormap is writable and can be modified by the program.  
-The system_colormap is normally allocated in XRAM (core1 stack area), but you can #define GRAPHICS_SYSTEM_COLORMAP_SECTION to put it in any other section. (RAM, presumably.)
+The system_colormap is normally allocated in XRAM (core1 stack area), but you can `#define GRAPHICS_SYSTEM_COLORMAP_SECTION` to put it in any other section. (RAM, presumably.)
 
